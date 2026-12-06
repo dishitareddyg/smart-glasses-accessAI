@@ -28,7 +28,8 @@
         "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.WAKE_LOCK",
-        "android.permission.VIBRATE"
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
       ]
     },
     "plugins": [
@@ -58,6 +59,11 @@
         }
       ],
       "./plugins/withBackgroundService"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "37073c44-9ac7-4c78-ab64-bb6f107241f8"
+      }
+    }
   }
 }

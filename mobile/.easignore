@@ -1,0 +1,40 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm/
+.pnpm-store/
+yarn-cache/
+
+# Generated native projects and build output
+android/
+ios/
+build/
+dist/
+coverage/
+
+# Expo, Metro, and JavaScript caches
+.expo/
+.expo-shared/
+metro-cache/
+.webpack/
+.cache/
+*.tsbuildinfo
+
+# IDE, OS, and repository metadata
+.git/
+.github/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional documentation and local tooling
+README.md
