@@ -1,0 +1,21 @@
+Class Name,Total Count,Training Count,Validation Count,Test Count
+window,5744,3955,1169,620
+wall,5169,3664,1000,505
+person,2873,2009,596,268
+bench,2752,1913,451,388
+railing,2493,1765,501,227
+chair,1494,1014,301,179
+door,1315,918,268,129
+pillar,871,609,175,87
+stairs,866,630,151,85
+cubicle,667,454,139,74
+computer,625,433,121,71
+building,373,259,76,38
+white_board,363,259,67,37
+elevator,266,179,66,21
+smart_board,226,151,49,26
+stage,219,143,55,21
+podium,216,142,49,25
+ramp,153,107,29,17
+sofa,54,41,10,3
+wheelchair,34,21,8,5

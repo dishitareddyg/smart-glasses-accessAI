@@ -1,0 +1,20 @@
+[Unit]
+Description=AccessAI smart-glasses Pi client
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=__PI_USER__
+Group=__PI_GROUP__
+WorkingDirectory=__PI_DIR__
+EnvironmentFile=-__PI_DIR__/.env
+ExecStart=__PI_DIR__/.venv/bin/python __PI_DIR__/main.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

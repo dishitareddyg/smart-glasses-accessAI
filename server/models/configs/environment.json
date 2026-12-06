@@ -1,0 +1,11 @@
+{
+    "project": "AccessAI",
+    "python": "3.13.16",
+    "pytorch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "cuda_available": true,
+    "gpu": "Tesla T4",
+    "deployment_runtime": "ONNX Runtime Mobile",
+    "detector": "SSDLite320 MobileNetV3 Large",
+    "scene_classifier": "MobileNetV3 Small"
+}

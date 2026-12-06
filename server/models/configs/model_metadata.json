@@ -1,0 +1,44 @@
+{
+    "project": "AccessAI",
+    "models": {
+        "object_detection": {
+            "architecture": "SSDLite320 MobileNetV3 Large",
+            "pretraining_dataset": "COCO",
+            "checkpoint": "object_detection/ssdlite320_coco_pretrained.pth",
+            "onnx": "object_detection/ssdlite320_coco.onnx",
+            "input_shape": [
+                1,
+                3,
+                320,
+                320
+            ]
+        },
+        "scene_classification": {
+            "architecture": "ResNet18",
+            "pretraining_dataset": "Places365",
+            "classes": 365,
+            "checkpoint": "scene_classification/resnet18_places365_state_dict.pth",
+            "onnx": "scene_classification/places365_resnet18.onnx",
+            "input_shape": [
+                1,
+                3,
+                224,
+                224
+            ]
+        },
+        "place_recognition": {
+            "architecture": "MobileNetV3 Small",
+            "pretraining_dataset": "ImageNet",
+            "checkpoint": "place_recognition/mobilenetv3_small_imagenet_encoder.pth",
+            "onnx": "place_recognition/mobilenetv3_small_encoder.onnx",
+            "input_shape": [
+                1,
+                3,
+                224,
+                224
+            ]
+        }
+    },
+    "deployment_runtime": "ONNX Runtime Mobile",
+    "training_status": "Public pretrained baseline; campus fine-tuning pending"
+}

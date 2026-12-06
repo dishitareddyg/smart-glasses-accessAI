@@ -1,0 +1,22 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic-settings==2.16.4
+supabase==2.34.1
+PyJWT==2.15.1
+python-dotenv==1.2.4
+websockets==15.0.1
+
+# M3 vision stack.  The CUDA wheels come from PyTorch's own index; the GPU
+# build is required (plain PyPI torch is CPU-only).
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.11.0+cu130
+torchvision==0.26.0+cu130
+ultralytics==8.4.227
+transformers==5.26.0
+onnxruntime==1.32.0
+easyocr==1.7.2
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+numpy==2.4.6
+requests==2.32.5

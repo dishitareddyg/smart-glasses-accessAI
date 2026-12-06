@@ -1,0 +1,94 @@
+{
+  "video": {"fps": 3, "width": 640, "height": 480, "jpeg_quality": 70},
+  "camera": {"hfov_deg": 53.5, "vfov_deg": 41.4, "eye_height_ratio": 0.93},
+  "detect": {
+    "conf": 0.5,
+    "zone_left": 0.2,
+    "zone_right": 0.8,
+    "min_zone_overlap": 0.25,
+    "very_close_box_height": 0.5
+  },
+  "distance": {"very_close_m": 1.0, "near_m": 2.5},
+  "hazards": {
+    "always": [
+      "stairs",
+      "podium",
+      "stage",
+      "bench",
+      "chair",
+      "pillar",
+      "railing",
+      "wheelchair",
+      "person",
+      "sofa"
+    ],
+    "very_close_only": ["door", "wall", "window"],
+    "wheelchair_features": ["ramp", "elevator"],
+    "silent": ["computer", "building", "white_board", "smart_board", "cubicle"]
+  },
+  "audio": {
+    "repeat_cooldown_s": 4,
+    "description_interval_s": 8,
+    "sign_cooldown_s": 20
+  },
+  "ocr": {"interval_s": 2, "min_conf": 0.5, "room_regex": "\\b([0-9])[0-9]{2}\\b"},
+  "fall": {
+    "sample_hz": 50,
+    "impact_g": 2.5,
+    "freefall_g": 0.4,
+    "window_s": 0.5,
+    "cancel_s": 5,
+    "cooldown_s": 30
+  },
+  "steps": {"threshold_g": 1.15, "min_gap_s": 0.35, "length_ratio": 0.415},
+  "map": {
+    "pixel_stride": 8,
+    "voxel_m": 0.1,
+    "max_depth_m": 5,
+    "max_points": 100000,
+    "push_interval_s": 1,
+    "marker_merge_m": 1.5,
+    "wall_height_m": 3,
+    "floorplan_max_mb": 20,
+    "default_scale_m_per_px": 0.02
+  },
+  "zones": {
+    "stairs_without_stepfree_radius_m": 5,
+    "auto_zone_radius_m": 1.5,
+    "auto_zone_merge_m": 1
+  },
+  "reconstruct": {
+    "max_frames": 12,
+    "image_size": 518,
+    "num_scale_frames": 2,
+    "camera_num_iterations": 1,
+    "keyframe_interval": 1,
+    "conf_percentile": 40,
+    "max_points": 50000,
+    "timeout_s": 1800,
+    "use_sdpa": false
+  },
+  "pairing_ttl_s": 300,
+  "mobile": {
+    "gps_poll_interval_s": 5,
+    "heartbeat_s": 10,
+    "request_timeout_s": 15,
+    "socket_timeout_s": 30,
+    "reconnect_min_ms": 1000,
+    "reconnect_max_ms": 15000,
+    "stop_flush_ms": 300,
+    "speech_rate": 0.95,
+    "speech_pitch": 1.0,
+    "speech_volume": 1.0,
+    "sos_volume": 1.0,
+    "vibration_pattern_ms": [0, 700, 400, 700, 400, 700],
+    "map_submit_notice_s": 4,
+    "defaults": {
+      "language": "en",
+      "height_cm": 170,
+      "device_id": "glasses-1",
+      "gps_enabled": true,
+      "description_enabled": true
+    }
+  }
+}
