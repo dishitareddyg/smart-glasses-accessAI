@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { startAlarm, stopAlarm } from "../lib/alarm";
 import { useAppData } from "../lib/appdata";
 import { useDashboard } from "../lib/dashboard";
@@ -7,6 +7,7 @@ import { formatCoord, formatTime, osmUrl } from "../lib/format";
 export function SosModal() {
   const { sos, acknowledge, socket, live } = useDashboard();
   const { tf, lang } = useAppData();
+  const titleId = useId();
   const [muted, setMuted] = useState(false);
 
   const current = sos[0] ?? null;
@@ -45,13 +46,19 @@ export function SosModal() {
       : tf(userLanguage, "ui.dashboard.source_button");
 
   return (
-    <div className="sos-backdrop" role="dialog" aria-modal="true">
+    <div
+      className="sos-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      lang={userLanguage}
+    >
       <div className="sos-modal">
         <div className="sos-pulse" aria-hidden="true" />
         <div className="sos-heading">
           <span className="sos-badge">SOS</span>
           <div>
-            <h2>{tf(userLanguage, "ui.dashboard.sos_alert")}</h2>
+            <h2 id={titleId}>{tf(userLanguage, "ui.dashboard.sos_alert")}</h2>
             {sos.length > 1 ? (
               <span className="sos-count">
                 {tf(userLanguage, "ui.dashboard.sos_count", {

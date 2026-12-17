@@ -82,7 +82,7 @@ export function PairPage() {
             <span className="brand-lens" />
             <span className="brand-lens right" />
           </span>
-          AccessAI
+          <span className="brand-text">AccessAI</span>
         </span>
         <LanguageSelect compact />
       </div>

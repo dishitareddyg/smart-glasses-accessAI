@@ -205,7 +205,7 @@ export function MapReview() {
       <header className="live-head">
         <div className="live-title">
           <h1>{t("ui.dashboard.map_review")}</h1>
-          <span className="badge-soft">{t("ui.dashboard.map_review_subtitle")}</span>
+          <p className="page-subtitle">{t("ui.dashboard.map_review_subtitle")}</p>
         </div>
         <div className="live-actions">
           <Link className="btn ghost small" to="/admin/map">

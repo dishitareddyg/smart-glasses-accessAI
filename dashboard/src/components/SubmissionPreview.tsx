@@ -1,7 +1,8 @@
-import { Canvas, useThree } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { MapCanvas, MapLabel } from "./MapCanvas";
 import { useAppData } from "../lib/appdata";
 import type { Marker } from "../types";
 
@@ -58,7 +59,7 @@ function Markers({ markers }: { markers: Marker[] }) {
         <pointsMaterial size={0.22} color="#fbbf24" sizeAttenuation />
       </points>
       {markers.slice(0, 40).map((marker) => (
-        <Html
+        <MapLabel
           key={marker.id}
           position={[marker.x, marker.z + 0.5, -marker.y]}
           center
@@ -66,7 +67,7 @@ function Markers({ markers }: { markers: Marker[] }) {
           zIndexRange={[15, 0]}
         >
           <span className="marker-label">{classes[marker.class] ?? marker.class}</span>
-        </Html>
+        </MapLabel>
       ))}
     </>
   );
@@ -140,7 +141,7 @@ export function SubmissionPreview({
 
   return (
     <div className="submission-preview">
-      <Canvas
+      <MapCanvas
         camera={{ position: [8, 8, 8], fov: 55, near: 0.05, far: 400 }}
         dpr={[1, 2]}
         gl={{ antialias: true }}
@@ -158,7 +159,7 @@ export function SubmissionPreview({
           maxPolarAngle={Math.PI / 2.02}
         />
         <FitPreview center={center} radius={radius} />
-      </Canvas>
+      </MapCanvas>
       {points.length === 0 ? (
         <div className="cloud-empty">
           <span>—</span>

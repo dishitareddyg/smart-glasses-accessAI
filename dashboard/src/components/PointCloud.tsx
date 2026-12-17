@@ -1,5 +1,5 @@
-import { Canvas, useThree } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import {
   useEffect,
   useMemo,
@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import * as THREE from "three";
+import { MapCanvas, MapLabel } from "./MapCanvas";
 import { useAppData } from "../lib/appdata";
 import type { UserLive } from "../lib/dashboard";
 import type { Language, Marker, PoseMessage } from "../types";
@@ -99,7 +100,7 @@ function MarkerLabels({
   return (
     <>
       {nearest.map((marker) => (
-        <Html
+        <MapLabel
           key={marker.id}
           position={[marker.x, marker.z + 0.25, -marker.y]}
           center
@@ -109,7 +110,7 @@ function MarkerLabels({
           <span className="marker-label">
             {classes[marker.class] ?? marker.class}
           </span>
-        </Html>
+        </MapLabel>
       ))}
     </>
   );
@@ -194,7 +195,7 @@ export function PointCloud({
 
   return (
     <div className="cloud-wrap">
-      <Canvas
+      <MapCanvas
         camera={{ position: [7, 7, 9], fov: 55, near: 0.05, far: 250 }}
         dpr={[1, 2]}
         gl={{ antialias: true }}
@@ -222,7 +223,7 @@ export function PointCloud({
           maxPolarAngle={Math.PI / 2.05}
         />
         <Recenter focus={[userX, 0.5, -userY]} nonce={nonce} />
-      </Canvas>
+      </MapCanvas>
 
       <div className="cloud-overlay">
         <span>

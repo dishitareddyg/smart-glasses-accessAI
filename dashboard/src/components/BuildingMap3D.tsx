@@ -1,8 +1,9 @@
-import { Canvas, useThree } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import * as THREE from "three";
+import { MapCanvas, MapLabel } from "./MapCanvas";
 import { mapFloors } from "../lib/api";
 import { useAppData } from "../lib/appdata";
 import { useAuth } from "../lib/auth";
@@ -154,14 +155,14 @@ function RoomMarkers({ markers }: { markers: MapFloor["markers"] }) {
             <ringGeometry args={[0.18, 0.27, 32]} />
             <meshBasicMaterial color="#38bdf8" side={THREE.DoubleSide} />
           </mesh>
-          <Html
+          <MapLabel
             position={[0, 0.35, 0]}
             center
             distanceFactor={16}
             zIndexRange={[20, 0]}
           >
             <span className="marker-label room">{marker.name}</span>
-          </Html>
+          </MapLabel>
         </group>
       ))}
     </>
@@ -195,7 +196,7 @@ function FeatureMarkers({ features }: { features: MapFeature[] }) {
               emissiveIntensity={0.35}
             />
           </mesh>
-          <Html
+          <MapLabel
             position={[0, 0.55, 0]}
             center
             distanceFactor={16}
@@ -205,7 +206,7 @@ function FeatureMarkers({ features }: { features: MapFeature[] }) {
               {classes[feature.class] ?? feature.class}
               {feature.class === "elevator" && !feature.working ? " · ✕" : ""}
             </span>
-          </Html>
+          </MapLabel>
         </group>
       ))}
     </>
@@ -281,7 +282,7 @@ function LiveMarkers({
         <pointsMaterial size={0.2} color="#f472b6" sizeAttenuation />
       </points>
       {nearest.map((marker) => (
-        <Html
+        <MapLabel
           key={marker.id}
           position={[marker.x, marker.z + 0.5, -marker.y]}
           center
@@ -291,7 +292,7 @@ function LiveMarkers({
           <span className="marker-label live-marker">
             {classes[marker.class] ?? marker.class}
           </span>
-        </Html>
+        </MapLabel>
       ))}
     </>
   );
@@ -314,14 +315,14 @@ function UserMarker({ pose, name }: { pose: PoseMessage; name: string }) {
         <ringGeometry args={[0.26, 0.34, 40]} />
         <meshBasicMaterial color="#38bdf8" side={THREE.DoubleSide} />
       </mesh>
-      <Html
+      <MapLabel
         position={[0, 0.55, 0]}
         center
         distanceFactor={16}
         zIndexRange={[25, 0]}
       >
         <span className="marker-label user">{name}</span>
-      </Html>
+      </MapLabel>
     </group>
   );
 }
@@ -543,7 +544,7 @@ export function BuildingMap3D() {
 
       <div className="map-viewport">
         {floor ? (
-          <Canvas
+          <MapCanvas
             camera={{ position: [10, 12, 14], fov: 50, near: 0.05, far: 600 }}
             dpr={[1, 2]}
             gl={{ antialias: true }}
@@ -582,7 +583,7 @@ export function BuildingMap3D() {
               maxDistance={250}
             />
             <FitView center={center} span={span} nonce={`${floor.id}-${fitNonce}`} />
-          </Canvas>
+          </MapCanvas>
         ) : null}
 
         {loading ? (
