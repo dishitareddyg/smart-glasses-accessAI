@@ -4,25 +4,25 @@ import { drawFloorStudy, studyHeight, studyWidth } from "./floorStudy";
 
 const editorialCopy = {
   en: {
-    title: "A clearer sense of space.",
-    intro: "Smart glasses for navigating the built environment, with live assistance and indoor mapping.",
-    study: "Architectural floor plan",
+    title: "We map buildings so you don’t go in circles.",
+    intro: "AccessAI smart glasses use indoor maps and live guidance to help you find the right route.",
+    study: "Floor plan",
     lens: "Move over the plan to reveal its 3D model.",
     model: "3D view",
     section: "Exploded section",
   },
   hi: {
-    title: "आसपास की जगह की बेहतर समझ।",
-    intro: "लाइव सहायता और इनडोर मैपिंग के साथ इमारतों में रास्ता खोजने के लिए स्मार्ट चश्मा।",
-    study: "भवन का तल नक्शा",
+    title: "हम इमारतों के नक्शे बनाते हैं, ताकि आपको चक्कर न लगाने पड़ें।",
+    intro: "AccessAI के स्मार्ट चश्मे इमारत के अंदर के नक्शों और लाइव मार्गदर्शन से सही रास्ता ढूँढने में मदद करते हैं।",
+    study: "मंज़िल का नक्शा",
     lens: "3D मॉडल देखने के लिए नक्शे पर कर्सर घुमाएँ।",
     model: "3D दृश्य",
     section: "भवन की अलग-अलग मंज़िलें",
   },
   kn: {
-    title: "ಸುತ್ತಲಿನ ಜಾಗದ ಸ್ಪಷ್ಟ ಅರಿವು.",
-    intro: "ನೇರ ನೆರವು ಮತ್ತು ಒಳಾಂಗಣ ನಕ್ಷೆಗಳೊಂದಿಗೆ ಕಟ್ಟಡಗಳಲ್ಲಿ ದಾರಿ ಕಂಡುಕೊಳ್ಳಲು ಸ್ಮಾರ್ಟ್ ಕನ್ನಡಕ.",
-    study: "ಕಟ್ಟಡದ ಮಹಡಿ ನಕ್ಷೆ",
+    title: "ದಾರಿ ಹುಡುಕುತ್ತಾ ಸುತ್ತಾಡಬೇಕಾಗದಂತೆ ನಾವು ಕಟ್ಟಡಗಳ ನಕ್ಷೆಗಳನ್ನು ರೂಪಿಸುತ್ತೇವೆ.",
+    intro: "AccessAI ಸ್ಮಾರ್ಟ್ ಕನ್ನಡಕವು ಒಳಾಂಗಣ ನಕ್ಷೆಗಳು ಮತ್ತು ನೇರ ಮಾರ್ಗದರ್ಶನದ ಮೂಲಕ ಸರಿಯಾದ ದಾರಿ ಹುಡುಕಲು ನೆರವಾಗುತ್ತದೆ.",
+    study: "ಮಹಡಿ ನಕ್ಷೆ",
     lens: "3D ಮಾದರಿಯನ್ನು ನೋಡಲು ನಕ್ಷೆಯ ಮೇಲೆ ಕರ್ಸರ್ ಚಲಿಸಿ.",
     model: "3D ನೋಟ",
     section: "ಕಟ್ಟಡದ ಪ್ರತ್ಯೇಕ ಮಹಡಿಗಳು",
@@ -51,7 +51,7 @@ export function moveLight(event: PointerEvent<HTMLElement>) {
   target.style.setProperty("--pull-y", `${(y - 0.5) * 5}px`);
 }
 
-export function ArchitectureStudy() {
+export function FloorPlanStudy() {
   const copy = useEditorialCopy();
   const titleId = useId();
   const stage = useRef<HTMLDivElement>(null);
@@ -105,7 +105,7 @@ export function ArchitectureStudy() {
   }
 
   return (
-    <figure className="architecture-study" aria-labelledby={titleId}>
+    <figure className="floor-plan-study" aria-labelledby={titleId}>
       <div
         ref={stage}
         className="study-plan"

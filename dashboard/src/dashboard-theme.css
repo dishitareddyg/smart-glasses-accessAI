@@ -242,7 +242,7 @@ input { accent-color: var(--accent); }
 }
 
 .eyebrow,
-.architecture-study figcaption,
+.floor-plan-study figcaption,
 .section-study figcaption,
 .floor-navigation span {
   font-family: var(--mono);
@@ -291,11 +291,12 @@ input { accent-color: var(--accent); }
 .hero-copy h1,
 .login-intro h1 {
   margin: 0;
-  max-width: 11ch;
+  max-width: 15ch;
   color: var(--text);
-  font: 400 clamp(3.15rem, 7.1vw, 7.1rem)/.97 var(--serif);
+  font: 400 clamp(2.85rem, 6.2vw, 6.2rem)/1 var(--serif);
   letter-spacing: -.07em;
   overflow-wrap: normal;
+  text-wrap: balance;
 }
 
 :lang(hi) :is(.hero-copy, .login-intro) h1,
@@ -304,7 +305,8 @@ input { accent-color: var(--accent); }
   font-family: var(--sans);
   line-height: 1.15;
   letter-spacing: normal;
-  font-size: clamp(2.35rem, 5vw, 4rem);
+  font-size: clamp(1.95rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
 }
 
 .hero-copy p,
@@ -318,7 +320,7 @@ input { accent-color: var(--accent); }
 
 .home-actions { margin-top: 7px; }
 
-.architecture-study {
+.floor-plan-study {
   margin: 0;
   position: relative;
   min-width: 0;
@@ -429,6 +431,8 @@ input { accent-color: var(--accent); }
 .study-caption {
   display: grid;
   gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .study-hint {
@@ -451,7 +455,7 @@ input { accent-color: var(--accent); }
   color: #fffdf5;
 }
 
-.architecture-study figcaption,
+.floor-plan-study figcaption,
 .section-study figcaption {
   display: flex;
   justify-content: space-between;
@@ -655,8 +659,8 @@ input { accent-color: var(--accent); }
 }
 
 .login-intro { grid-area: intro; }
-.login-intro h1 { font-size: clamp(3.05rem, 5.5vw, 6rem); }
-.login-layout .architecture-study { grid-area: study; }
+.login-intro h1 { font-size: clamp(2.75rem, 4.4vw, 5rem); }
+.login-layout .floor-plan-study { grid-area: study; }
 .login-layout .login-card { grid-area: login; }
 .login-card,
 .pair-card {

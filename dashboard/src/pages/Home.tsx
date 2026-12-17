@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import {
-  ArchitectureStudy,
   ExplodedSection,
+  FloorPlanStudy,
   moveLight,
   useEditorialCopy,
-} from "../components/Architecture";
+} from "../components/FloorPlanStudy";
 import { BuildingMap3D } from "../components/BuildingMap3D";
 import { QrPanel } from "../components/QrPanel";
 import { useAppData } from "../lib/appdata";
@@ -48,7 +48,7 @@ export function Home() {
             </a>
           </div>
         </div>
-        <ArchitectureStudy />
+        <FloorPlanStudy />
       </section>
 
       <nav className="floor-navigation" aria-label={t("ui.dashboard.overview")}>

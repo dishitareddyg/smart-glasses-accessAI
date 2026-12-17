@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { ArchitectureStudy, useEditorialCopy } from "../components/Architecture";
+import { FloorPlanStudy, useEditorialCopy } from "../components/FloorPlanStudy";
 import { BootScreen } from "../components/Boot";
 import { QrPanel } from "../components/QrPanel";
 import { LanguageSelect } from "../components/LanguageSelect";
@@ -125,7 +125,7 @@ export function Login() {
           <h1>{copy.title}</h1>
           <p>{copy.intro}</p>
         </section>
-        <ArchitectureStudy />
+        <FloorPlanStudy />
         <section className="login-card" aria-labelledby="login-title">
           <div className="login-brand">
             <span className="eyebrow">{t("ui.dashboard.title")}</span>
