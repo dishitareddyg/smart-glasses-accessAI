@@ -444,7 +444,7 @@ input { accent-color: var(--accent); }
   min-width: 0;
   border-radius: var(--radius);
   color: #faf7ed;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .section-study figcaption {
@@ -458,7 +458,7 @@ input { accent-color: var(--accent); }
   place-items: center;
   position: relative;
   min-height: 250px;
-  overflow: hidden;
+  overflow: clip;
   background-image: var(--grid);
   background-size: 18px 18px;
   perspective: 720px;
