@@ -1,24 +1,30 @@
-import type { CSSProperties, PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useAppData } from "../lib/appdata";
-import study from "../assets/architectural-study.jpg";
+import { drawFloorStudy, studyHeight, studyWidth } from "./floorStudy";
 
 const editorialCopy = {
   en: {
     title: "A clearer sense of space.",
     intro: "Smart glasses for navigating the built environment, with live assistance and indoor mapping.",
-    study: "Architectural study",
+    study: "Architectural floor plan",
+    lens: "Move over the plan to reveal its 3D model.",
+    model: "3D view",
     section: "Exploded section",
   },
   hi: {
     title: "आसपास की जगह की बेहतर समझ।",
     intro: "लाइव सहायता और इनडोर मैपिंग के साथ इमारतों में रास्ता खोजने के लिए स्मार्ट चश्मा।",
-    study: "वास्तु अध्ययन",
+    study: "भवन का तल नक्शा",
+    lens: "3D मॉडल देखने के लिए नक्शे पर कर्सर घुमाएँ।",
+    model: "3D दृश्य",
     section: "भवन की अलग-अलग मंज़िलें",
   },
   kn: {
     title: "ಸುತ್ತಲಿನ ಜಾಗದ ಸ್ಪಷ್ಟ ಅರಿವು.",
     intro: "ನೇರ ನೆರವು ಮತ್ತು ಒಳಾಂಗಣ ನಕ್ಷೆಗಳೊಂದಿಗೆ ಕಟ್ಟಡಗಳಲ್ಲಿ ದಾರಿ ಕಂಡುಕೊಳ್ಳಲು ಸ್ಮಾರ್ಟ್ ಕನ್ನಡಕ.",
-    study: "ವಾಸ್ತು ಅಧ್ಯಯನ",
+    study: "ಕಟ್ಟಡದ ಮಹಡಿ ನಕ್ಷೆ",
+    lens: "3D ಮಾದರಿಯನ್ನು ನೋಡಲು ನಕ್ಷೆಯ ಮೇಲೆ ಕರ್ಸರ್ ಚಲಿಸಿ.",
+    model: "3D ನೋಟ",
     section: "ಕಟ್ಟಡದ ಪ್ರತ್ಯೇಕ ಮಹಡಿಗಳು",
   },
 };
@@ -47,12 +53,89 @@ export function moveLight(event: PointerEvent<HTMLElement>) {
 
 export function ArchitectureStudy() {
   const copy = useEditorialCopy();
+  const titleId = useId();
+  const stage = useRef<HTMLDivElement>(null);
+  const plan = useRef<HTMLCanvasElement>(null);
+  const model = useRef<HTMLCanvasElement>(null);
+  const frame = useRef(0);
+  const position = useRef<[number, number]>([0, 0]);
+  const [showModel, setShowModel] = useState(false);
+
+  useEffect(() => {
+    const context = plan.current?.getContext("2d");
+    if (context) drawFloorStudy(context, "plan");
+  }, []);
+
+  useEffect(() => {
+    if (showModel) {
+      const context = model.current?.getContext("2d");
+      if (context) drawFloorStudy(context, "model");
+    }
+    return () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+  }, [showModel]);
+
+  function moveLens(event: PointerEvent<HTMLDivElement>) {
+    if (showModel || event.pointerType === "touch") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    position.current = [
+      (event.clientX - bounds.left) / bounds.width,
+      (event.clientY - bounds.top) / bounds.height,
+    ];
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const context = model.current?.getContext("2d");
+      const surface = stage.current;
+      if (!context || !surface) return;
+      const [x, y] = position.current;
+      drawFloorStudy(context, "lens", [x * studyWidth, y * studyHeight]);
+      surface.style.setProperty("--lens-x", `${x * 100}%`);
+      surface.style.setProperty("--lens-y", `${y * 100}%`);
+      surface.dataset.lens = "active";
+    });
+  }
+
+  function hideLens() {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    stage.current?.removeAttribute("data-lens");
+  }
+
   return (
-    <figure className="architecture-study" onPointerMove={moveLight}>
-      <div className="study-image">
-        <img src={study} alt="" width="1122" height="1402" />
+    <figure className="architecture-study" aria-labelledby={titleId}>
+      <div
+        ref={stage}
+        className="study-plan"
+        data-view={showModel ? "model" : "plan"}
+        onPointerMove={moveLens}
+        onPointerLeave={hideLens}
+        onPointerCancel={hideLens}
+        aria-hidden="true"
+      >
+        <canvas ref={plan} className="study-plan-flat" width={studyWidth} height={studyHeight} />
+        <canvas ref={model} className="study-plan-model" width={studyWidth} height={studyHeight} />
+        <div className="study-glasses"><i /><i /></div>
       </div>
-      <figcaption>{copy.study}</figcaption>
+      <figcaption>
+        <div className="study-caption">
+          <span id={titleId}>{copy.study}</span>
+          <span className="study-hint">{copy.lens}</span>
+        </div>
+        <button
+          type="button"
+          className="btn small study-toggle"
+          aria-pressed={showModel}
+          onClick={() => {
+            hideLens();
+            setShowModel(!showModel);
+          }}
+        >
+          {copy.model}
+        </button>
+      </figcaption>
     </figure>
   );
 }
