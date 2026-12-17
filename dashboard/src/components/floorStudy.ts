@@ -83,7 +83,7 @@ const scanDots = walls.flatMap(([x1, y1, x2, y2], wallIndex) => {
       x, y,
       driftX: Math.sin(seed * 9.8) * 9,
       driftY: Math.cos(seed * 7.3) * 9,
-      detectedAt: 0.07 + detectedAt * 0.49 + Math.min(nearestDistance / 260, 1) * 0.12,
+      detectedAt: 0.10 + detectedAt * 0.70 + Math.min(nearestDistance / 260, 1) * 0.17,
     };
   });
 });
@@ -150,10 +150,8 @@ function drawWearer(ctx: CanvasRenderingContext2D, progress: number, opacity: nu
   ctx.restore();
 }
 
-export function drawFloorSurvey(ctx: CanvasRenderingContext2D, progress: number) {
-  const walkProgress = Math.min(progress / 0.72, 1);
-  const resolve = Math.max(0, (progress - 0.68) / 0.32);
-  const fade = resolve * resolve * (3 - 2 * resolve);
+export function drawFloorSurvey(ctx: CanvasRenderingContext2D, walkProgress: number, revealProgress: number) {
+  const fade = revealProgress * revealProgress * (3 - 2 * revealProgress);
   ctx.clearRect(0, 0, studyWidth, studyHeight);
   ctx.save();
   ctx.globalAlpha = 1 - fade;
@@ -182,8 +180,8 @@ export function drawFloorSurvey(ctx: CanvasRenderingContext2D, progress: number)
   ctx.stroke();
 
   for (const dot of scanDots) {
-    if (progress < dot.detectedAt) continue;
-    const age = Math.min((progress - dot.detectedAt) * 28, 1);
+    if (walkProgress < dot.detectedAt) continue;
+    const age = Math.min((walkProgress - dot.detectedAt) * 28, 1);
     const spread = 1 - fade;
     const x = dot.x + dot.driftX * spread;
     const y = dot.y + dot.driftY * spread;

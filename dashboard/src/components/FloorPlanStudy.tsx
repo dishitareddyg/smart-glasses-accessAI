@@ -34,7 +34,8 @@ const editorialCopy = {
 const interactivePointer = window.matchMedia(
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 );
-const surveyDuration = 2000;
+const walkDuration = 5000;
+const revealDuration = 700;
 
 export function useEditorialCopy() {
   return editorialCopy[useAppData().lang];
@@ -82,15 +83,17 @@ export function FloorPlanStudy() {
     if (motion.matches || !surface || !scan) return;
 
     surface.dataset.survey = "active";
-    drawFloorSurvey(scan, 0);
+    drawFloorSurvey(scan, 0, 0);
     const start = performance.now();
     const renderSurvey = (time: number) => {
-      const progress = Math.max(0, (time - start) / surveyDuration);
-      if (progress >= 1) {
+      const elapsed = Math.max(0, time - start);
+      if (elapsed >= walkDuration + revealDuration) {
         finishSurvey();
         return;
       }
-      drawFloorSurvey(scan, progress);
+      const walkProgress = Math.min(elapsed / walkDuration, 1);
+      const revealProgress = Math.max(0, (elapsed - walkDuration) / revealDuration);
+      drawFloorSurvey(scan, walkProgress, revealProgress);
       surveyFrame.current = requestAnimationFrame(renderSurvey);
     };
     surveyFrame.current = requestAnimationFrame(renderSurvey);
