@@ -32,6 +32,167 @@ const trees: Point[] = [
   [872, 466], [392, 348], [569, 354], [417, 417], [549, 426],
 ];
 
+const walk: Point[] = [
+  [480, 624], [480, 508], [555, 438], [556, 347],
+  [479, 326], [404, 363], [396, 424], [480, 490],
+];
+
+let walkLength = 0;
+const walkSegments = walk.slice(1).map(([x, y], index) => {
+  const [fromX, fromY] = walk[index];
+  const start = walkLength;
+  const dx = x - fromX;
+  const dy = y - fromY;
+  const length = Math.hypot(dx, dy);
+  walkLength += length;
+  return { fromX, fromY, dx, dy, length, start };
+});
+
+function walkPosition(progress: number) {
+  const distance = progress * walkLength;
+  const segment = walkSegments.find(({ start, length }) => distance <= start + length)
+    ?? walkSegments[walkSegments.length - 1];
+  const fraction = (distance - segment.start) / segment.length;
+  return {
+    x: segment.fromX + segment.dx * fraction,
+    y: segment.fromY + segment.dy * fraction,
+    direction: segment.dx < 0 ? -1 : 1,
+  };
+}
+
+const scanDots = walls.flatMap(([x1, y1, x2, y2], wallIndex) => {
+  const steps = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 16);
+  return Array.from({ length: steps + 1 }, (_, index) => {
+    const x = x1 + (x2 - x1) * index / steps;
+    const y = y1 + (y2 - y1) * index / steps;
+    const seed = wallIndex * 13 + index;
+    let nearestDistance = Infinity;
+    let detectedAt = 0;
+    for (const segment of walkSegments) {
+      const offsetX = x - segment.fromX;
+      const offsetY = y - segment.fromY;
+      const fraction = Math.max(0, Math.min(1,
+        (offsetX * segment.dx + offsetY * segment.dy) / segment.length ** 2));
+      const distance = Math.hypot(offsetX - fraction * segment.dx, offsetY - fraction * segment.dy);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        detectedAt = (segment.start + fraction * segment.length) / walkLength;
+      }
+    }
+    return {
+      x, y,
+      driftX: Math.sin(seed * 9.8) * 9,
+      driftY: Math.cos(seed * 7.3) * 9,
+      detectedAt: 0.07 + detectedAt * 0.49 + Math.min(nearestDistance / 260, 1) * 0.12,
+    };
+  });
+});
+
+function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number, fill: string) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function drawWearer(ctx: CanvasRenderingContext2D, progress: number, opacity: number) {
+  const { x, y, direction } = walkPosition(progress);
+  const stride = Math.sin(progress * Math.PI * 18);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(direction, 1);
+  ctx.globalAlpha = opacity;
+
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 22, 6, 0, 0, Math.PI * 2);
+  ctx.fillStyle = "#33473b30";
+  ctx.fill();
+
+  ctx.lineCap = "round";
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "#33473b";
+  ctx.beginPath();
+  ctx.moveTo(-6, -25);
+  ctx.lineTo(-10 + stride * 5, -13);
+  ctx.lineTo(-9 + stride * 13, -2);
+  ctx.moveTo(5, -25);
+  ctx.lineTo(8 - stride * 6, -13);
+  ctx.lineTo(10 - stride * 13, -2);
+  ctx.stroke();
+
+  ctx.translate(0, Math.abs(stride) * -3);
+  ctx.beginPath();
+  ctx.roundRect(-13, -54, 26, 32, 8);
+  ctx.fillStyle = "#9a5745";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-10, -46);
+  ctx.lineTo(-17 - stride * 5, -30);
+  ctx.moveTo(10, -47);
+  ctx.lineTo(18 + stride * 5, -33);
+  ctx.strokeStyle = "#ad6a51";
+  ctx.stroke();
+
+  circle(ctx, 2, -64, 15, "#29372e");
+  circle(ctx, 4, -62, 12, "#dbac89");
+  ctx.fillStyle = "#29372e";
+  ctx.beginPath();
+  ctx.roundRect(-10, -69, 15, 6, 3);
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#f5edda";
+  ctx.beginPath();
+  ctx.roundRect(-3, -66, 9, 7, 2);
+  ctx.roundRect(8, -66, 9, 7, 2);
+  ctx.moveTo(6, -63);
+  ctx.lineTo(8, -63);
+  ctx.stroke();
+  ctx.restore();
+}
+
+export function drawFloorSurvey(ctx: CanvasRenderingContext2D, progress: number) {
+  const walkProgress = Math.min(progress / 0.72, 1);
+  const resolve = Math.max(0, (progress - 0.68) / 0.32);
+  const fade = resolve * resolve * (3 - 2 * resolve);
+  ctx.clearRect(0, 0, studyWidth, studyHeight);
+  ctx.save();
+  ctx.globalAlpha = 1 - fade;
+  ctx.fillStyle = "#f3eee1";
+  ctx.fillRect(0, 0, studyWidth, studyHeight);
+  ctx.strokeStyle = "#e1dac9";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let step = 14; step < studyWidth; step += 28) {
+    ctx.moveTo(step, 0);
+    ctx.lineTo(step, studyHeight);
+    ctx.moveTo(0, step);
+    ctx.lineTo(studyWidth, step);
+  }
+  ctx.stroke();
+
+  for (let time = 0; time < walkProgress; time += 0.028) {
+    const { x, y } = walkPosition(time);
+    circle(ctx, x, y, 3, "#a65d47");
+  }
+  const wearer = walkPosition(walkProgress);
+  const scanRadius = 31 + (walkProgress * 5 % 1) * 99;
+  ctx.strokeStyle = "#6a866773";
+  ctx.beginPath();
+  ctx.arc(wearer.x, wearer.y, scanRadius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  for (const dot of scanDots) {
+    if (progress < dot.detectedAt) continue;
+    const age = Math.min((progress - dot.detectedAt) * 28, 1);
+    const spread = 1 - fade;
+    const x = dot.x + dot.driftX * spread;
+    const y = dot.y + dot.driftY * spread;
+    circle(ctx, x, y, (2.8 + fade * 2.3) * age, "#4d6957");
+  }
+  drawWearer(ctx, walkProgress, 1 - fade);
+  ctx.restore();
+}
+
 function polygon(ctx: CanvasRenderingContext2D, points: Point[], fill: string, stroke?: string) {
   ctx.beginPath();
   ctx.moveTo(...points[0]);

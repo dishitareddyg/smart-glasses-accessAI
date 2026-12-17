@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import {
+  useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent,
+} from "react";
 import { useAppData } from "../lib/appdata";
-import { drawFloorStudy, studyHeight, studyWidth } from "./floorStudy";
+import { drawFloorStudy, drawFloorSurvey, studyHeight, studyWidth } from "./floorStudy";
 
 const editorialCopy = {
   en: {
@@ -32,6 +34,7 @@ const editorialCopy = {
 const interactivePointer = window.matchMedia(
   "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 );
+const surveyDuration = 2000;
 
 export function useEditorialCopy() {
   return editorialCopy[useAppData().lang];
@@ -56,14 +59,46 @@ export function FloorPlanStudy() {
   const titleId = useId();
   const stage = useRef<HTMLDivElement>(null);
   const plan = useRef<HTMLCanvasElement>(null);
+  const survey = useRef<HTMLCanvasElement>(null);
   const model = useRef<HTMLCanvasElement>(null);
   const frame = useRef(0);
+  const surveyFrame = useRef(0);
   const position = useRef<[number, number]>([0, 0]);
   const [showModel, setShowModel] = useState(false);
 
-  useEffect(() => {
+  function finishSurvey() {
+    cancelAnimationFrame(surveyFrame.current);
+    surveyFrame.current = 0;
+    stage.current?.removeAttribute("data-survey");
+  }
+
+  useLayoutEffect(() => {
     const context = plan.current?.getContext("2d");
     if (context) drawFloorStudy(context, "plan");
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const surface = stage.current;
+    const scan = survey.current?.getContext("2d");
+    if (motion.matches || !surface || !scan) return;
+
+    surface.dataset.survey = "active";
+    drawFloorSurvey(scan, 0);
+    const start = performance.now();
+    const renderSurvey = (time: number) => {
+      const progress = Math.max(0, (time - start) / surveyDuration);
+      if (progress >= 1) {
+        finishSurvey();
+        return;
+      }
+      drawFloorSurvey(scan, progress);
+      surveyFrame.current = requestAnimationFrame(renderSurvey);
+    };
+    surveyFrame.current = requestAnimationFrame(renderSurvey);
+    motion.addEventListener("change", finishSurvey);
+    return () => {
+      finishSurvey();
+      motion.removeEventListener("change", finishSurvey);
+    };
   }, []);
 
   useEffect(() => {
@@ -78,7 +113,7 @@ export function FloorPlanStudy() {
   }, [showModel]);
 
   function moveLens(event: PointerEvent<HTMLDivElement>) {
-    if (showModel || event.pointerType === "touch") return;
+    if (showModel || stage.current?.dataset.survey || event.pointerType === "touch") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     position.current = [
       (event.clientX - bounds.left) / bounds.width,
@@ -116,6 +151,7 @@ export function FloorPlanStudy() {
         aria-hidden="true"
       >
         <canvas ref={plan} className="study-plan-flat" width={studyWidth} height={studyHeight} />
+        <canvas ref={survey} className="study-plan-survey" width={studyWidth} height={studyHeight} />
         <canvas ref={model} className="study-plan-model" width={studyWidth} height={studyHeight} />
         <div className="study-glasses"><i /><i /></div>
       </div>
@@ -129,6 +165,7 @@ export function FloorPlanStudy() {
           className="btn small study-toggle"
           aria-pressed={showModel}
           onClick={() => {
+            finishSurvey();
             hideLens();
             setShowModel(!showModel);
           }}

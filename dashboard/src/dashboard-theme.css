@@ -369,9 +369,14 @@ input { accent-color: var(--accent); }
   pointer-events: none;
 }
 
+.study-plan-survey,
 .study-plan-model,
 .study-glasses {
   visibility: hidden;
+}
+
+.study-plan[data-survey="active"] .study-plan-survey {
+  visibility: visible;
 }
 
 .study-plan[data-view="model"] .study-plan-model {
@@ -948,17 +953,11 @@ input { accent-color: var(--accent); }
   .hero-copy p,
   .login-card { animation-delay: .15s; }
   .home-actions { animation-delay: .21s; }
-  .study-plan { animation: picture-in .65s cubic-bezier(.2,.65,.3,1) both; }
   .page > :is(.admin-workspace, .live-panel, .map-editor) { animation: fadeIn .28s ease both; }
 }
 
 @keyframes editorial-in {
   from { opacity: 0; transform: translateY(11px); }
-}
-
-@keyframes picture-in {
-  from { clip-path: inset(0 0 100%); }
-  to { clip-path: inset(0); }
 }
 
 @supports (animation-timeline: view()) {
