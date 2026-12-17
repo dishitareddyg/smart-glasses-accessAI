@@ -7,7 +7,7 @@ import { LanguageSelect } from "./LanguageSelect";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { session, signOut } = useAuth();
-  const { t } = useAppData();
+  const { t, lang } = useAppData();
   const { socket } = useDashboard();
 
   const isAdmin = session?.kind === "admin";
@@ -19,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         : t("ui.dashboard.reconnecting");
 
   return (
-    <div className="shell">
+    <div className="shell" lang={lang}>
       <header className="header">
         <div className="header-inner">
           <Link to="/" className="brand">
@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </NavLink>
             {isAdmin ? (
               <>
-                <NavLink to="/admin">{t("ui.dashboard.users")}</NavLink>
+                <NavLink to="/admin" end>{t("ui.dashboard.users")}</NavLink>
                 <NavLink to="/admin/map">{t("ui.dashboard.map_editor")}</NavLink>
                 <NavLink to="/admin/review">
                   {t("ui.dashboard.map_review")}

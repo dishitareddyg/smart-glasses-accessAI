@@ -99,7 +99,7 @@ export function AdminView() {
   };
 
   return (
-    <div className="admin">
+    <div className="admin-workspace">
       <aside className="admin-list card">
         <header className="card-head">
           <h2>{t("ui.dashboard.users")}</h2>

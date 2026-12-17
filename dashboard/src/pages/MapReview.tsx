@@ -201,7 +201,7 @@ export function MapReview() {
   };
 
   return (
-    <section className="map-editor">
+    <section className="map-editor map-review">
       <header className="live-head">
         <div className="live-title">
           <h1>{t("ui.dashboard.map_review")}</h1>

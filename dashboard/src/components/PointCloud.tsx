@@ -200,10 +200,10 @@ export function PointCloud({
         gl={{ antialias: true }}
         aria-label={tf(language, "ui.dashboard.point_cloud")}
       >
-        <color attach="background" args={["#0b1020"]} />
+        <color attach="background" args={["#26342d"]} />
         <ambientLight intensity={0.75} />
         <directionalLight position={[6, 12, 8]} intensity={1.1} />
-        <gridHelper args={[48, 48, "#334155", "#1e293b"]} />
+        <gridHelper args={[48, 48, "#6b7f70", "#425549"]} />
         {live ? <Cloud live={live} key={userId} /> : null}
         <MarkerCloud markers={sameFloor} />
         {live ? (

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ArchitectureStudy, useEditorialCopy } from "../components/Architecture";
 import { BootScreen } from "../components/Boot";
 import { QrPanel } from "../components/QrPanel";
 import { LanguageSelect } from "../components/LanguageSelect";
@@ -94,7 +95,8 @@ function UserLogin({ onDone }: { onDone: () => void }) {
 
 export function Login() {
   const { session, ready } = useAuth();
-  const { t } = useAppData();
+  const { t, lang } = useAppData();
+  const copy = useEditorialCopy();
   const navigate = useNavigate();
   const location = useLocation();
   const [mode, setMode] = useState<"admin" | "user">("admin");
@@ -106,50 +108,58 @@ export function Login() {
   if (session) return <Navigate to={from} replace />;
 
   return (
-    <div className="login-page">
-      <div className="login-topbar">
-        <LanguageSelect compact />
-      </div>
-
-      <div className="login-card">
-        <div className="login-brand">
+    <main className="login-page" lang={lang}>
+      <header className="login-topbar">
+        <span className="brand">
           <span className="brand-mark" aria-hidden="true">
             <span className="brand-lens" />
             <span className="brand-lens right" />
           </span>
-          <div>
-            <strong>AccessAI</strong>
-            <span>{t("ui.dashboard.title")}</span>
+          <span className="brand-text">AccessAI</span>
+        </span>
+        <LanguageSelect compact />
+      </header>
+
+      <div className="login-layout">
+        <section className="login-intro">
+          <h1>{copy.title}</h1>
+          <p>{copy.intro}</p>
+        </section>
+        <ArchitectureStudy />
+        <section className="login-card" aria-labelledby="login-title">
+          <div className="login-brand">
+            <span className="eyebrow">{t("ui.dashboard.title")}</span>
+            <h2 id="login-title">{t("ui.dashboard.sign_in")}</h2>
           </div>
-        </div>
 
-        <div className="tabs" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "admin"}
-            className={`tab${mode === "admin" ? " active" : ""}`}
-            onClick={() => setMode("admin")}
-          >
-            {t("ui.dashboard.admin")}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "user"}
-            className={`tab${mode === "user" ? " active" : ""}`}
-            onClick={() => setMode("user")}
-          >
-            {t("ui.dashboard.user_mode")}
-          </button>
-        </div>
+          <div className="tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "admin"}
+              className={`tab${mode === "admin" ? " active" : ""}`}
+              onClick={() => setMode("admin")}
+            >
+              {t("ui.dashboard.admin")}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "user"}
+              className={`tab${mode === "user" ? " active" : ""}`}
+              onClick={() => setMode("user")}
+            >
+              {t("ui.dashboard.user_mode")}
+            </button>
+          </div>
 
-        {mode === "admin" ? (
-          <AdminLogin onDone={() => navigate(from, { replace: true })} />
-        ) : (
-          <UserLogin onDone={() => navigate(from, { replace: true })} />
-        )}
+          {mode === "admin" ? (
+            <AdminLogin onDone={() => navigate(from, { replace: true })} />
+          ) : (
+            <UserLogin onDone={() => navigate(from, { replace: true })} />
+          )}
+        </section>
       </div>
-    </div>
+    </main>
   );
 }

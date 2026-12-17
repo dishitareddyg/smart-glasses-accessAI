@@ -145,10 +145,10 @@ export function SubmissionPreview({
         dpr={[1, 2]}
         gl={{ antialias: true }}
       >
-        <color attach="background" args={["#0b1020"]} />
+        <color attach="background" args={["#26342d"]} />
         <ambientLight intensity={0.8} />
         <directionalLight position={[8, 16, 8]} intensity={1.1} />
-        <gridHelper args={[48, 48, "#334155", "#1e293b"]} />
+        <gridHelper args={[48, 48, "#6b7f70", "#425549"]} />
         <Cloud points={points} />
         <Markers markers={markers} />
         <OrbitControls

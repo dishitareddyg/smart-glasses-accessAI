@@ -75,7 +75,7 @@ export function PairPage() {
   };
 
   return (
-    <div className="pair-page">
+    <main className="pair-page" lang={lang}>
       <div className="pair-topbar">
         <span className="pair-brand">
           <span className="brand-mark" aria-hidden="true">
@@ -208,6 +208,6 @@ export function PairPage() {
           </form>
         )}
       </div>
-    </div>
+    </main>
   );
 }

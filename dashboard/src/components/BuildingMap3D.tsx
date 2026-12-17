@@ -44,7 +44,7 @@ function FloorPlane({
         {texture ? (
           <meshBasicMaterial map={texture} toneMapped={false} side={THREE.DoubleSide} />
         ) : (
-          <meshBasicMaterial color="#16213d" side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#596e60" side={THREE.DoubleSide} />
         )}
       </mesh>
     </group>
@@ -71,7 +71,7 @@ function WallSegment({
     >
       <boxGeometry args={[length, height, 0.12]} />
       <meshStandardMaterial
-        color="#e2e8f0"
+        color="#d3c9b0"
         emissive="#0ea5e9"
         emissiveIntensity={0.12}
         roughness={0.8}
@@ -541,47 +541,70 @@ export function BuildingMap3D() {
         ) : null}
       </div>
 
-      {floor ? (
-        <Canvas
-          camera={{ position: [10, 12, 14], fov: 50, near: 0.05, far: 600 }}
-          dpr={[1, 2]}
-          gl={{ antialias: true }}
-          aria-label={t("ui.dashboard.building_map")}
-        >
-          <color attach="background" args={["#0b1020"]} />
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[12, 24, 10]} intensity={1.1} />
-          <gridHelper args={[80, 80, "#1e293b", "#111827"]} />
-          <FloorPlane floor={floor} texture={texture} />
-          <Walls
-            walls={floor.walls}
-            height={config.map.wall_height_m ?? 3}
-          />
-          {approvedZones.map((zone) => (
-            <ZoneMesh key={zone.id ?? `${zone.x}-${zone.y}`} zone={zone} />
-          ))}
-          <RoomMarkers markers={floor.markers} />
-          <FeatureMarkers features={floor.features} />
-          <DetectedMarkers markers={floor.detected} />
-          <LiveMarkers markers={liveMarkers} userX={userX} userY={userY} />
-          {users.map((item) => (
-            <UserMarker
-              key={item.id}
-              pose={item.pose}
-              name={item.pose.room || item.id.slice(0, 6)}
+      <div className="map-viewport">
+        {floor ? (
+          <Canvas
+            camera={{ position: [10, 12, 14], fov: 50, near: 0.05, far: 600 }}
+            dpr={[1, 2]}
+            gl={{ antialias: true }}
+            style={{ position: "absolute" }}
+            aria-label={t("ui.dashboard.building_map")}
+          >
+            <color attach="background" args={["#26342d"]} />
+            <ambientLight intensity={0.85} />
+            <directionalLight position={[12, 24, 10]} intensity={1.1} />
+            <gridHelper args={[80, 80, "#6b7f70", "#425549"]} />
+            <FloorPlane floor={floor} texture={texture} />
+            <Walls
+              walls={floor.walls}
+              height={config.map.wall_height_m ?? 3}
             />
-          ))}
-          <OrbitControls
-            makeDefault
-            enableDamping
-            dampingFactor={0.08}
-            maxPolarAngle={Math.PI / 2.02}
-            minDistance={0.5}
-            maxDistance={250}
-          />
-          <FitView center={center} span={span} nonce={`${floor.id}-${fitNonce}`} />
-        </Canvas>
-      ) : null}
+            {approvedZones.map((zone) => (
+              <ZoneMesh key={zone.id ?? `${zone.x}-${zone.y}`} zone={zone} />
+            ))}
+            <RoomMarkers markers={floor.markers} />
+            <FeatureMarkers features={floor.features} />
+            <DetectedMarkers markers={floor.detected} />
+            <LiveMarkers markers={liveMarkers} userX={userX} userY={userY} />
+            {users.map((item) => (
+              <UserMarker
+                key={item.id}
+                pose={item.pose}
+                name={item.pose.room || item.id.slice(0, 6)}
+              />
+            ))}
+            <OrbitControls
+              makeDefault
+              enableDamping
+              dampingFactor={0.08}
+              maxPolarAngle={Math.PI / 2.02}
+              minDistance={0.5}
+              maxDistance={250}
+            />
+            <FitView center={center} span={span} nonce={`${floor.id}-${fitNonce}`} />
+          </Canvas>
+        ) : null}
+
+        {loading ? (
+          <div className="map-empty" role="status">
+            <span className="spinner" />
+            <span>{t("ui.common.loading")}</span>
+          </div>
+        ) : error ? (
+          <div className="map-empty" role="status">
+            <span>{error}</span>
+          </div>
+        ) : floors.length === 0 ? (
+          <div className="map-empty" role="status">
+            <span>{t("ui.dashboard.map_no_floors")}</span>
+            {session?.kind === "admin" ? (
+              <Link className="btn primary small" to="/admin/map">
+                {t("ui.dashboard.edit_map")}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       <div className="map-legend">
         <span>
@@ -607,26 +630,6 @@ export function BuildingMap3D() {
           {t("ui.dashboard.recenter")}
         </button>
       </div>
-
-      {loading ? (
-        <div className="map-empty">
-          <span className="spinner" />
-          <span>{t("ui.common.loading")}</span>
-        </div>
-      ) : error ? (
-        <div className="map-empty">
-          <span>{error}</span>
-        </div>
-      ) : floors.length === 0 ? (
-        <div className="map-empty">
-          <span>{t("ui.dashboard.map_no_floors")}</span>
-          {session?.kind === "admin" ? (
-            <Link className="btn primary small" to="/admin/map">
-              {t("ui.dashboard.edit_map")}
-            </Link>
-          ) : null}
-        </div>
-      ) : null}
     </div>
   );
 }

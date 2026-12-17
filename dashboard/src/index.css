@@ -1470,7 +1470,7 @@ p {
 
 /* -- admin ---------------------------------------------------------------- */
 
-.admin {
+.admin-workspace {
   display: grid;
   grid-template-columns: 310px minmax(0, 1fr);
   gap: 16px;
@@ -2112,7 +2112,7 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .admin {
+  .admin-workspace {
     grid-template-columns: 1fr;
   }
 

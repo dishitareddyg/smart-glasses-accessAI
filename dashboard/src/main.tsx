@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { unlockAudio } from "./lib/alarm";
 import "./index.css";
+import "./architecture.css";
 
 // Browsers only allow audio after a user gesture.  Warm the context once so a
 // later SOS alarm is not blocked by autoplay policy.
